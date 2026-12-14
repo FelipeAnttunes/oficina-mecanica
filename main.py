@@ -3,10 +3,8 @@ import time
 import cadastros
 import dados
 import financeiro
-
-from cadastros import cadastro_cliente, cadastro_veiculo
-# from listagem import listar_veiculos
-# from servicos import registrar_servico, consultar_servicos
+import servicos
+import listagem
 
 largura = 40
 
@@ -45,7 +43,11 @@ def menu_principal():
             time.sleep(2)
 
         elif opcao == "3":
-            print("Registrar Serviço")
+            servico = servicos.registrar_servico(dados.veiculos, dados.servicos)
+
+            if servico is not None:
+                dados.salvar_dados()
+
             time.sleep(2)
 
         elif opcao == "4":
@@ -53,7 +55,7 @@ def menu_principal():
             time.sleep(2)
 
         elif opcao == "5":
-            print("Consultar Serviços")
+            servicos.consultar_servicos(dados.veiculos, dados.servicos)
             time.sleep(2)
 
         elif opcao == "6":
@@ -63,7 +65,7 @@ def menu_principal():
         elif opcao == "7":
             financeiro.faturamento()
             time.sleep(2)
-            
+
         elif opcao == "8":
             cadastros.editar_cliente(dados.clientes)
             dados.salvar_dados()

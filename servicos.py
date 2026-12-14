@@ -68,6 +68,8 @@ def registrar_servico(veiculos, servicos):
  
     print("\nServico registrado com sucesso!")
     print(f"Codigo do servico: {novo_servico['codigo']}")
+    
+    return novo_servico
  
  
 def consultar_servicos(veiculos, servicos):
