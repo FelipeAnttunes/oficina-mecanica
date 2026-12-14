@@ -1,4 +1,4 @@
-def listar_clientes():
+def listar_clientes(clientes):
     print("\n      CLIENTES CADASTRADOS      ")
 
     if not clientes:
@@ -12,7 +12,7 @@ def listar_clientes():
         print(f"CPF: {cliente['cpf']}")
 
 
-def listar_veiculos():
+def listar_veiculos(veiculos, clientes):
     print("\n      VEÍCULOS CADASTRADOS      ")
 
     if not veiculos:

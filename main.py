@@ -25,6 +25,7 @@ def menu_principal():
         print("7 - Faturamento")
         print("8 - Editar Cliente")
         print("9 - Editar Veículos")
+        print("10 - Listar Clientes")
         print("0 - Sair do Programa")
         print("======================================")
 
@@ -51,7 +52,7 @@ def menu_principal():
             time.sleep(2)
 
         elif opcao == "4":
-            print("Listar Veículos")
+            listagem.listar_veiculos(dados.veiculos, dados.clientes)
             time.sleep(2)
 
         elif opcao == "5":
@@ -73,6 +74,10 @@ def menu_principal():
         elif opcao == "9":
             cadastros.editar_veiculo(dados.veiculos)
             dados.salvar_dados()
+
+        elif opcao == "10":
+            listagem.listar_clientes(dados.clientes)
+            time.sleep(2)
 
         elif opcao == "0":
             print("Encerrando o programa...")
