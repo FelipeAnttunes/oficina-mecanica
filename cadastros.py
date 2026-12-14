@@ -505,7 +505,7 @@ def editar_veiculo(veiculos):
                     continue
                 veiculo["placa"] = placa
                 print("Placa atualizada!")
-            case "0":
+            case None:
                 return
             case _:
                 print("Opção inválida!")
