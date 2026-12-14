@@ -1,9 +1,10 @@
 import time
 
+import cadastros
 import dados
 import financeiro
 
-# from cadastros import cadastrar_cliente, cadastrar_veiculo
+from cadastros import cadastro_cliente, cadastro_veiculo
 # from listagem import listar_veiculos
 # from servicos import registrar_servico, consultar_servicos
 
@@ -24,17 +25,23 @@ def menu_principal():
         print("5 - Consultar Serviços")
         print("6 - Finalizar Serviço")
         print("7 - Faturamento")
+        print("8 - Editar Cliente")
+        print("9 - Editar Veículos")
         print("0 - Sair do Programa")
         print("======================================")
 
         opcao = input("Escolha uma opção: ")
 
         if opcao == "1":
-            print("Cadastro de Cliente")
+            cliente = cadastros.cadastro_cliente(dados.clientes)
+            if cliente is not None:
+                dados.salvar_dados()
             time.sleep(2)
 
         elif opcao == "2":
-            print("Cadastro de Veículo")
+            veiculo = cadastros.cadastro_veiculo(dados.clientes, dados.veiculos)
+            if veiculo is not None:
+                dados.salvar_dados()
             time.sleep(2)
 
         elif opcao == "3":
@@ -56,6 +63,14 @@ def menu_principal():
         elif opcao == "7":
             financeiro.faturamento()
             time.sleep(2)
+            
+        elif opcao == "8":
+            cadastros.editar_cliente(dados.clientes)
+            dados.salvar_dados()
+
+        elif opcao == "9":
+            cadastros.editar_veiculo(dados.veiculos)
+            dados.salvar_dados()
 
         elif opcao == "0":
             print("Encerrando o programa...")

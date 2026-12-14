@@ -32,7 +32,7 @@ def finalizar_servico():
 
             print("\nServiço finalizado com sucesso!")
             print(f"Código: {servico['codigo']}")
-            print(f"Descrição: {servico['descricao']}")
+            print(f"Descrição: {servico['descricao']}") 
             print(f"Data de conclusão: {servico['data_conclusao']}")
 
             return
